@@ -8,3 +8,7 @@ print(response.status_code)
 
 data = response.json()
 print(data["totalResults"])
+
+
+cve = data["vulnerabilities"][0]["cve"]
+print(cve["id"])
