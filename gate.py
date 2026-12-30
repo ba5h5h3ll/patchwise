@@ -1,5 +1,6 @@
 import requests
 import sys
+import difflib
 
 if len(sys.argv) < 2:
     print("Usage: python gate.py PACKAGE-NAME")
@@ -23,5 +24,9 @@ print("Top packages loaded:", len(top_names))
 if name in top_names:
     print(name, "is unknown top package. Looks legit.")
 else:
-    print(name, "is NOT in the top list. Check the spelling.")
-    
+    close = difflib.get_close_matches(name, top_names, n=3, cutoff=0.85)
+    if close:
+        print("WARNING:", name, "looks a lot like:", ", ".join(close))
+        print("Possible typosquat. DON NOT install until you check.")
+    else:
+        print(name, "is not in the top list, and not a lookalike. Still double-check it.")
