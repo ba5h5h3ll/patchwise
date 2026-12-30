@@ -12,3 +12,7 @@ print(data["totalResults"])
 
 cve = data["vulnerabilities"][0]["cve"]
 print(cve["id"])
+
+
+description = cve["descriptions"][0]["value"]
+print(description)
