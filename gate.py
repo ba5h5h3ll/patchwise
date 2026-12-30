@@ -63,3 +63,32 @@ if hours < 72:
     print("WARNING: brand new release. Wait a few days, or check it matches a GitHub release.")
 else:
     print("Release age looks normal.")                
+
+repo = None
+urls = pypi_data["info"].get("project_urls") or {}
+for link in urls.values():
+    if "github.com/" in link:
+        parts = link.split("github.com/")[1].split("/")
+        if len(parts) >= 2:
+            repo = parts[0] + "/" + parts[1].replace(".git", "")
+            break
+
+if repo is None:
+    print("No GitHub repo listed. Can't check tags.")
+else:
+    tags_url = f"https://api.github.com/repos/{repo}/tags?per_page=100"
+    try:
+        tag_response = requests.get(tags_url, timeout=10)
+    except requests.exceptions.RequestException:
+        tag_response = None
+    if tag_response is None or tag_response.status_code != 200:
+            print("Couldn't load GitHub tags for", repo)
+    else:
+        tag_names = []
+        for tag in tag_response.json():
+            tag_names.append(tag["name"])
+        if latest in tag_names or "v" + latest in tag_names:
+            print("GitHub tag found for", latest, "in", repo)
+        else:
+            print("WARNING: no GitHub tag for", latest, "in", repo)            
+    
