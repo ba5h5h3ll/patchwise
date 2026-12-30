@@ -13,7 +13,7 @@ name = sys.argv[1].lower()
 top_url = "https://hugovk.github.io/top-pypi-packages/top-pypi-packages-30-days.min.json"
 try:
     top_data = requests.get(top_url, timeout=10).json()
-except requests.exceptions.RequestEXception:
+except requests.exceptions.RequestException:
     print("Couldn't load the top PyPi list.")
     exit()
 
@@ -23,13 +23,14 @@ for row in top_data["rows"]:
 
 print("Top packages loaded:", len(top_names))
 
+lookalike = False
 if name in top_names:
-    print(name, "is unknown top package. Looks legit.")
+    print(name, "is a known top package.")
 else:
     close = difflib.get_close_matches(name, top_names, n=3, cutoff=0.85)
     if close:
         print("WARNING:", name, "looks a lot like:", ", ".join(close))
-        print("Possible typosquat. DON NOT install until you check.")
+        print("Possible typosquat. DO NOT install until you check.")
     else:
         print(name, "is not in the top list, and not a lookalike. Still double-check it.")
 
@@ -65,6 +66,7 @@ else:
     print("Release age looks normal.")                
 
 repo = None
+has_tag = None
 urls = pypi_data["info"].get("project_urls") or {}
 for link in urls.values():
     if "github.com/" in link:
@@ -88,7 +90,14 @@ else:
         for tag in tag_response.json():
             tag_names.append(tag["name"])
         if latest in tag_names or "v" + latest in tag_names:
+            has_tag = True
             print("GitHub tag found for", latest, "in", repo)
         else:
             print("WARNING: no GitHub tag for", latest, "in", repo)            
     
+if lookalike or (hours < 72 and has_tag is False):
+    print("VERDICT: STOP, Do not install until you check it.")
+elif hours < 72 or has_tag is not True:
+    print("VERDICT: CAUTION. Look into the warning first.")
+else:
+    print("VERDICT: No red flag found. Not proof that it's safe.")
