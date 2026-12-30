@@ -12,6 +12,10 @@ def rate(score):
         return  "LOW"
     return "NONE"
 
+if len(sys.argv) < 2:
+    print("Usage: python nvd.py CVD-ID")
+    exit()
+
 cve_id = sys.argv[1].upper()
 url = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
 response = requests.get(url)
