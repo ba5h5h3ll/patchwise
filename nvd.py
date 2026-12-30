@@ -1,3 +1,4 @@
+import re
 import requests
 import sys
 
@@ -17,8 +18,21 @@ if len(sys.argv) < 2:
     exit()
 
 cve_id = sys.argv[1].upper()
+
+
+if not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve_id):
+    print(f"{cve_id} doesn't look like a CVE ID. Example: CVE-2021-44228")
+    exit()
+
+
 url = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
-response = requests.get(url)
+
+
+try:
+    response = requests.get(url, timeout=10)
+except requests.exceptions.RequestException:
+    print("Couldn't reach NVD. Check your connection.")
+    exit()
 
 if response.status_code != 200:
     print(f"Couldn't find {cve_id}. Status: {response.status_code}")
