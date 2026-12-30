@@ -94,10 +94,10 @@ else:
 print("Links:")
 for ref in cve["references"]:
     tags = ref.get("tags", [])
-    if "Patch" in tags or "Vendor Advisory" in tags:
-        print("FIX:", clean(ref["url"]))
-    elif "Exploit" in tags:
-        # Defanged: http change to hxxp so it can't be clicked.
-        # To use in the lab only, change hxxp back to http by hand
-        safe = clean(ref["url"]).replace("http", "hxxp")
-        print("EXPLOIT, do not click:", safe)
+    link = clean(ref["url"])
+    if "Exploit" in tags:
+        # Defranged: https changes to the hxxp so it can't be clicked.
+        # To use in the lab only, change hxxp back to https by hand.
+        print("EXPLOIT, DO NOT CLICK:", link.replace("http", "hxxp"))
+    elif "Patch" in tags or "Vendor Advisory" in tags:
+        print("FIX:", link)
