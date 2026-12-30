@@ -28,8 +28,11 @@ print(cve["id"])
 description = cve["descriptions"][0]["value"]
 print(description)
 
-score = cve["metrics"]["cvssMetricV31"][0]["cvssData"]["baseScore"]
-print(score)
-print(rate(score))
-
+metrics = cve["metrics"]
+if "cvssMetricV31" in metrics:
+    score = metrics["cvssMetricV31"][0]["cvssData"]["baseScore"]
+    print(score)
+    print(rate(score))
+else:
+    print("No CVSS 3.1 score for this one.")
 
