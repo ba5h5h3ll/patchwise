@@ -1,4 +1,5 @@
 import requests
+import sys
 
 def rate(score):
     if score >= 9:
@@ -11,7 +12,7 @@ def rate(score):
         return  "LOW"
     return "NONE"
 
-cve_id = input("Which CVE? ").upper()
+cve_id = sys.argv[1].upper()
 url = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
 response = requests.get(url)
 
