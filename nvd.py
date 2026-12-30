@@ -41,3 +41,14 @@ if "cvssMetricV31" in metrics:
 else:
     print("No CVSS 3.1 score for this one.")
 
+print("Reference:")
+for ref in cve["references"]:
+    print(ref["url"])
+    tags = ref.get("tags", [])
+    if "Patch" in  tags or "Vendor Advisory" in tags:
+        print("FIX:", ref["url"])
+    elif "Exploit" in tags:
+        # Defanged: http change to hxxp so it can't be clicked.
+        # To use in the lab only, change hxxp back to http by hand
+        safe = ref["url"].replace("http", "hxxp")
+        print("EXPLOIT, do not click:", safe)
