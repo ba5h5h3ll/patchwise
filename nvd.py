@@ -13,6 +13,14 @@ def rate(score):
         return  "LOW"
     return "NONE"
 
+def clean(text):
+    safe = ""
+    for ch in text:
+        if ch.isprintable():
+            safe += ch
+    return safe
+
+
 if len(sys.argv) < 2:
     print("Usage: python nvd.py CVE-ID")
     exit()
@@ -63,9 +71,9 @@ print("Links:")
 for ref in cve["references"]:
     tags = ref.get("tags", [])
     if "Patch" in tags or "Vendor Advisory" in tags:
-        print("FIX:", ref["url"])
+        print("FIX:", clean(ref["url"]))
     elif "Exploit" in tags:
         # Defanged: http change to hxxp so it can't be clicked.
         # To use in the lab only, change hxxp back to http by hand
-        safe = ref["url"].replace("http", "hxxp")
+        safe = clean(ref["url"]).replace("http", "hxxp")
         print("EXPLOIT, do not click:", safe)
