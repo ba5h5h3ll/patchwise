@@ -1,6 +1,8 @@
 import requests
 import sys
 import difflib
+import datetime
+
 
 if len(sys.argv) < 2:
     print("Usage: python gate.py PACKAGE-NAME")
@@ -30,3 +32,34 @@ else:
         print("Possible typosquat. DON NOT install until you check.")
     else:
         print(name, "is not in the top list, and not a lookalike. Still double-check it.")
+
+pypi_url = f"https://pypi.org/pypi/{name}/json"
+try:
+    pypi_response = requests.get(pypi_url, timeout=10)
+except requests.exceptions.RequestException:
+    print("Couldn't reach PyPi.")
+    exit()
+
+if pypi_response.status_code != 200:
+    print(name, "isn't on PyPi at all.")
+    exit()
+
+pypi_data = pypi_response.json()
+latest = pypi_data["info"]["version"]
+files = pypi_data["releases"].get(latest, [])
+
+if not files:
+    print("No files found for version", latest)
+    exit()
+
+uploaded = datetime.datetime.fromisoformat(files[0]["upload_time_iso_8601"])
+now = datetime.datetime.now(datetime.timezone.utc)
+hours = (now - uploaded).total_seconds() / 3600
+
+print("Latest version:", latest)
+print("Published", round(hours), "hours ago")
+
+if hours < 72:
+    print("WARNING: brand new release. Wait a few days, or check it matches a GitHub release.")
+else:
+    print("Release age looks normal.")                
