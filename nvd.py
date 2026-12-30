@@ -67,12 +67,29 @@ if "cvssMetricV31" in metrics:
 else:
     print("No CVSS 3.1 score for this one.")
 
-if "cisaExploitAdd" in cve:
-    print("KEV: YES, exploited in the wild")
-    print("Added to KEV:", cve["cisaExploitAdd"])
-    print("CISA says:", clean(cve.get("cisaRequiredAction", "No action listed")))
+kev_url = "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+
+try:
+    kev_response = requests.get(kev_url, timeout=10)
+    kev_list = kev_response.json()["vulnerabilities"]
+except requests.exception.RequestException:
+    keve_list = none
+
+if kev_list is None:
+    print("KEV: UNKNOW, couldn't load CISA's list")
 else:
-    print("KEV: not listed in the NVD record")    
+    match = None
+    for items in kev_list:
+        if items["cveID"] == cve_id:
+            match = items
+
+    if match:
+        print("KEV: YES, exploited in the wild")
+        print("Added to KEV:", match["dateAdded"])
+        print("Fix due by:", match["dueDate"])
+        print("CISA says:", clean(match["requiredAction"]))
+    else:
+        print("KEV: No, not on CISA's list")            
 
 print("Links:")
 for ref in cve["references"]:
