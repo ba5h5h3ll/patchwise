@@ -11,11 +11,13 @@ def rate(score):
         return  "LOW"
     return "NONE"
 
-cve_id = input("Which CVE? ")
+cve_id = input("Which CVE? ").upper()
 url = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
 response = requests.get(url)
 
-print(response.status_code)
+if response.status_code != 200:
+    print(f"Couldn't find {cve_id}. Status: {response.status_code}")
+    exit()
 
 data = response.json()
 print(data["totalResults"])
