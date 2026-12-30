@@ -67,6 +67,13 @@ if "cvssMetricV31" in metrics:
 else:
     print("No CVSS 3.1 score for this one.")
 
+if "cisaExploitAdd" in cve:
+    print("KEV: YES, exploited in the wild")
+    print("Added to KEV:", cve["cisaExploitAdd"])
+    print("CISA says:", clean(cve.get("cisaRequiredAction", "No action listed")))
+else:
+    print("KEV: not listed in the NVD record")    
+
 print("Links:")
 for ref in cve["references"]:
     tags = ref.get("tags", [])
