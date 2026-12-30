@@ -16,3 +16,6 @@ print(cve["id"])
 
 description = cve["descriptions"][0]["value"]
 print(description)
+
+score = cve["metrics"]["cvssMetricV31"][0]["cvssData"]["baseScore"]
+print(score)
