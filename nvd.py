@@ -16,7 +16,7 @@ def rate(score):
 def clean(text):
     safe = ""
     for ch in text:
-        if ch.isprintable():
+        if ch.isprintable() or ch == "\n":
             safe += ch
     return safe
 
@@ -57,7 +57,7 @@ cve = data["vulnerabilities"][0]["cve"]
 print(cve["id"])
 
 description = cve["descriptions"][0]["value"]
-print(description)
+print(clean(description))
 
 metrics = cve["metrics"]
 if "cvssMetricV31" in metrics:
@@ -72,8 +72,8 @@ kev_url = "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_expl
 try:
     kev_response = requests.get(kev_url, timeout=10)
     kev_list = kev_response.json()["vulnerabilities"]
-except requests.exception.RequestException:
-    keve_list = none
+except requests.exceptions.RequestException:
+    kev_list = None
 
 if kev_list is None:
     print("KEV: UNKNOW, couldn't load CISA's list")
