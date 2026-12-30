@@ -11,7 +11,8 @@ def rate(score):
         return  "LOW"
     return "NONE"
 
-url = "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-44228"
+cve_id = input("Which CVE? ")
+url = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
 response = requests.get(url)
 
 print(response.status_code)
