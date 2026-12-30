@@ -13,7 +13,7 @@ def rate(score):
     return "NONE"
 
 if len(sys.argv) < 2:
-    print("Usage: python nvd.py CVD-ID")
+    print("Usage: python nvd.py CVE-ID")
     exit()
 
 cve_id = sys.argv[1].upper()
@@ -26,6 +26,10 @@ if response.status_code != 200:
 
 data = response.json()
 print(data["totalResults"])
+
+if data["totalResults"] == 0:
+    print(f"No NVD record for {cve_id}.")
+    exit()
 
 cve = data["vulnerabilities"][0]["cve"]
 print(cve["id"])
@@ -41,11 +45,10 @@ if "cvssMetricV31" in metrics:
 else:
     print("No CVSS 3.1 score for this one.")
 
-print("Reference:")
+print("Links:")
 for ref in cve["references"]:
-    print(ref["url"])
     tags = ref.get("tags", [])
-    if "Patch" in  tags or "Vendor Advisory" in tags:
+    if "Patch" in tags or "Vendor Advisory" in tags:
         print("FIX:", ref["url"])
     elif "Exploit" in tags:
         # Defanged: http change to hxxp so it can't be clicked.
