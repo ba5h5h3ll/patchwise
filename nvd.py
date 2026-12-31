@@ -103,3 +103,7 @@ for ref in cve["references"]:
         print("PATCH:", link)
     elif "Vendor Advisory" in tags:
         print("ADVISORY:", link)
+    else:
+        # Untagged: NVD hasn't labeled this yet, commonn on brand new CVEs.
+        # Could be a patch or an exploit, so it's defanged. Check it in the lab first.
+        print("UNTAGGED, check first:", link.replace("http", "hxxp"))
