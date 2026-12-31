@@ -16,7 +16,7 @@ print("Installed packages:", len(packages))
 usn_url = "https://ubuntu.com/security/notices.json?release=noble&limit=20"
 try:
     usn_data = requests.get(usn_url, timeout=15).json()
-except requests.exceptions.RequestsException:
+except requests.exceptions.RequestException:
     print("Couldn't reach Ubuntu's securirty feed.")
     exit()
 
@@ -36,5 +36,7 @@ for usn in notices:
         if name in packages and older(packages[name], pkg["version"]):
             hits += 1
             print(usn["id"], name, packages[name], "fixed in:", pkg["version"])
-
+            print("    CVEs:", ", ".join(usn.get("cves_ids", [])))
+            print("    Info:", "https://ubuntu.com/security/notices" + usn["id"])
+            
 print("Packages needing updates:", hits)        
