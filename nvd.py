@@ -99,5 +99,7 @@ for ref in cve["references"]:
         # Defranged: https changes to the hxxp so it can't be clicked.
         # To use in the lab only, change hxxp back to https by hand.
         print("EXPLOIT, DO NOT CLICK:", link.replace("http", "hxxp"))
-    elif "Patch" in tags or "Vendor Advisory" in tags:
-        print("FIX:", link)
+    elif "Patch" in tags:
+        print("PATCH:", link)
+    elif "Vendor Advisory" in tags:
+        print("ADVISORY:", link)
