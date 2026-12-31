@@ -8,13 +8,20 @@ Defensive vulnerability intel and patch validation tools, built in Python. PATCH
 |---|---|---|
 | `nvd.py` | Looks up a CVE, rates its severity, and checks if it's being exploited in the wild | Working |
 | `gate.py` | Checks a Python package for red flags before you install it | Working |
-| `scan.py` | Compares installed Arch Linux packages to Arch's security tracker | In progress |
+| `scan_arch.py` | Compares installed Arch Linux packages to Arch's security tracker | Working |
+| `scan_ubuntu.py` | Compares installed Ubuntu packages to Ubuntu Security Notices | Working |
 
 ### nvd.py: CVE lookup
 
 - Pulls the description and CVSS 3.1 score from the National Vulnerability Database (NVD)
 - Checks CISA's Known Exploited Vulnerabilities (KEV) list
 - Labels fix links, and defangs exploit links (http to hxxp) so they can't be clicked by accident
+
+```bash
+python nvd.py CVE-YEAR-NUMBER
+```
+
+Example:
 
 ```bash
 python nvd.py CVE-2021-44228
@@ -28,18 +35,45 @@ python nvd.py CVE-2021-44228
 - Ends with a verdict: STOP, CAUTION, or no red flags
 
 ```bash
+python gate.py PACKAGE-NAME
+```
+
+Example:
+
+```bash
 python gate.py requests
 ```
 
 Inspired by the December 2026 pyxcp supply chain attack. A clean result is not proof that a package is safe.
 
+### scan_arch.py: Arch Linux scanner
+
+- Reads installed packages with `pacman -Q`
+- Checks them against Arch's security tracker, comparing versions with `vercmp`
+
+```bash
+python scan_arch.py
+```
+
+### scan_ubuntu.py: Ubuntu scanner
+
+- Reads installed packages with `dpkg-query`
+- Checks them against the latest Ubuntu Security Notices for Ubuntu 24.04 (noble), comparing versions with `dpkg --compare-versions`
+
+```bash
+python3 scan_ubuntu.py
+```
+
+Tested in a Distrobox Ubuntu container.
+
 ## Setup
 
-Needs Python 3.11 or newer and the `requests` library. `scan.py` only runs on Arch-based Linux.
+Needs Python 3.11 or newer and the `requests` library. `scan_arch.py` only runs on Arch-based Linux, and `scan_ubuntu.py` only runs on Ubuntu. On Ubuntu, install requests with `sudo apt install python3-requests`.
 
 ## Roadmap
 
-- Finish the Arch package scanner, then add Ubuntu and Windows
+- Windows scanner (installed hotfixes against Microsoft's monthly updates)
+- Mac scanner
 - Test patches in an isolated Proxmox lab
 - AI-assisted risk scoring
 
