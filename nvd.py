@@ -76,7 +76,7 @@ except requests.exceptions.RequestException:
     kev_list = None
 
 if kev_list is None:
-    print("KEV: UNKNOW, couldn't load CISA's list")
+    print("KEV: UNKNOWN, couldn't load CISA's list")
 else:
     match = None
     for items in kev_list:
