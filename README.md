@@ -27,6 +27,14 @@ Example:
 python nvd.py CVE-2021-44228
 ```
 
+#### Reading the links
+
+- **PATCH**: the actual fix, like a code change. Safe to open.
+- **ADVISORY**: the vendor's write-up, usually with the version to update to. Safe to open.
+- **EXPLOIT, DO NOT CLICK**: attack code. Defanged (http changed to hxxp) so it can't be clicked by accident. Only open in an isolated lab.
+- **UNTAGGED, check first**: NVD hasn't labeled this link yet, which is common on brand new CVEs. It could be a fix or an exploit, so it's defanged too. Look at the website name first. A vendor or government site (like the product's own support page, or cisa.gov) is usually safe. If you're not sure, open it in a lab VM. To open it, change hxxp back to http.
+
+
 ### gate.py: pip pre-flight check
 
 - Flags names that look like a popular package (typosquatting)
