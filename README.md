@@ -50,6 +50,7 @@ Inspired by the December 2026 pyxcp supply chain attack. A clean result is not p
 
 - Reads installed packages with `pacman -Q`
 - Checks them against Arch's security tracker, comparing versions with `vercmp`
+- Lists the CVE IDs and an info link for each hit
 
 ```bash
 python scan_arch.py
@@ -59,12 +60,18 @@ python scan_arch.py
 
 - Reads installed packages with `dpkg-query`
 - Checks them against the latest Ubuntu Security Notices for Ubuntu 24.04 (noble), comparing versions with `dpkg --compare-versions`
+- Lists the CVE IDs and an info link for each hit
 
 ```bash
 python3 scan_ubuntu.py
 ```
 
 Tested in a Distrobox Ubuntu container.
+
+## Triage workflow
+
+1. Run a scanner to find packages that need updates.
+2. Take any CVE ID it lists and look it up with `nvd.py` for severity and KEV status.
 
 ## Setup
 
