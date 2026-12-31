@@ -14,8 +14,9 @@ Defensive vulnerability intel and patch validation tools, built in Python. PATCH
 ### nvd.py: CVE lookup
 
 - Pulls the description and CVSS 3.1 score from the National Vulnerability Database (NVD)
-- Checks CISA's Known Exploited Vulnerabilities (KEV) list
-- Labels fix links, and defangs exploit links (http to hxxp) so they can't be clicked by accident
+- Checks CISA's Known Exploited Vulnerabilities (KEV) list, to see if it's already being attacked
+- Shows the EPSS score from FIRST: the chance it gets exploited in the next 30 days, and how it ranks against all other CVEs
+- Labels each link, and defangs exploit and untagged links (http to hxxp) so they can't be clicked by accident
 
 ```bash
 python nvd.py CVE-YEAR-NUMBER
