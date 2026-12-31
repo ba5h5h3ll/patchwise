@@ -31,4 +31,5 @@ for avg in arch_list:
             fixed = avg["fixed"]
             if fixed is None or older(mine, fixed):
                 print(avg["name"], pkg, mine, "fixed in:", fixed)
-        
+                print("    CVEs:", ", ".join(avg["issues"]))
+                print("    Info:", "https://security.archlinux.org/" + avg["name"])
