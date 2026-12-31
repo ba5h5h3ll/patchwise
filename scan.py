@@ -2,7 +2,7 @@ import subprocess
 import requests
 
 def older(installed, fixed):
-    out = subprocessrun(["vercmp", installed, fixed], capture_output=True, text=True)
+    out = subprocess.run(["vercmp", installed, fixed], capture_output=True, text=True)
     return int(out.stdout) < 0
     
 result = subprocess.run(["pacman", "-Q"], capture_output=True, text=True)
@@ -19,11 +19,11 @@ arch_url = "https://security.archlinux.org/issues/all.json"
 try:
     arch_list = requests.get(arch_url, timeout=10).json()
 except requests.exceptions.RequestException:
-    print("Couldn't load Arch's security list.:")
+    print("Couldn't load Arch's security list.")
     exit()
 
 for avg in arch_list:
-    if avg["status"] !="Vulnerable":
+    if avg["status"] == "Not affected":
         continue
     for pkg in avg["packages"]:
         if pkg in packages:
