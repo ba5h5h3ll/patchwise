@@ -37,6 +37,6 @@ for usn in notices:
             hits += 1
             print(usn["id"], name, packages[name], "fixed in:", pkg["version"])
             print("    CVEs:", ", ".join(usn.get("cves_ids", [])))
-            print("    Info:", "https://ubuntu.com/security/notices" + usn["id"])
+            print("    Info:", "https://ubuntu.com/security/notices/" + usn["id"])
             
 print("Packages needing updates:", hits)        

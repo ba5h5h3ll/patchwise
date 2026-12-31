@@ -29,7 +29,7 @@ if name in top_names:
 else:
     close = difflib.get_close_matches(name, top_names, n=3, cutoff=0.85)
     if close:
-        lookalike - True
+        lookalike = True
         print("WARNING:", name, "looks a lot like:", ", ".join(close))
         print("Possible typosquat. DO NOT install until you check.")
     else:
