@@ -79,7 +79,7 @@ Needs Python 3.11 or newer and the `requests` library. `scan_arch.py` only runs 
 
 ## About
 
-I'm an IT support specialist with close to 15 years of experience, learning Python by building this. I use AI as a coding tutor, and I type, test, and debug the code myself.
+I'm an IT support specialist with close to 15 years of experience, learning Python by building PATCHWISE and its scanning tools from scratch. The ideas are mine. I use AI as a coding tutor, and I type, test, and debug every script myself.
 
 ## License
 
