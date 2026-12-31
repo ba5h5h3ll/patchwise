@@ -20,21 +20,17 @@ def clean(text):
             safe += ch
     return safe
 
-
 if len(sys.argv) < 2:
     print("Usage: python nvd.py CVE-ID")
     exit()
 
 cve_id = sys.argv[1].upper()
 
-
 if not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve_id):
     print(f"{cve_id} doesn't look like a CVE ID. Example: CVE-2021-44228")
     exit()
 
-
 url = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
-
 
 try:
     response = requests.get(url, timeout=10)
@@ -90,6 +86,23 @@ else:
         print("CISA says:", clean(match["requiredAction"]))
     else:
         print("KEV: No, not on CISA's list")            
+
+epss_url = f"https://api.first.org/data/v1/epss?cve={cve_id}"
+
+try:
+    epss_data = requests.get(epss_url, timeout=10).json()["data"]
+except requests.exceptions.RequestException:
+    epss_data = None
+
+if epss_data is None:
+    print("EPSS: UNKNOWN, couldn't reach FIRST")
+elif not epss_data:
+    print("EPSS: no score yet")
+else:
+    chance = float(epss_data[0]["epss"]) * 100
+    rank = float(epss_data[0]["percentile"]) * 100
+    print(f"EPSS: {chance:.1f}% chance of exploit in the next 30 days")
+    print(f"Risker than {rank:.0f}% of all CVEs")
 
 print("Links:")
 for ref in cve["references"]:
