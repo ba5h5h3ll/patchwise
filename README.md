@@ -80,7 +80,7 @@ Tested in a Distrobox Ubuntu container.
 ## Triage workflow
 
 1. Run a scanner to find packages that need updates.
-2. Take any CVE ID it lists and look it up with `nvd.py` for severity and KEV status.
+2. Take any CVE ID it lists and look it up with `nvd.py` for severity and KEV status and EPSS.
 
 ## Setup
 
